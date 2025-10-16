@@ -1,0 +1,155 @@
+{
+  "C:\\Users\\VENKAT MADDINENI\\Desktop\\my-serverless-test\\user_crud_api\\serverless.yml": {
+    "versionFramework": "4.21.0",
+    "servicePath": "C:\\Users\\VENKAT MADDINENI\\Desktop\\my-serverless-test\\user_crud_api\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "user-crud-api",
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.9",
+        "region": "ap-south-1",
+        "environment": {
+          "DB_HOST": "usercruddb.c5gewyk0c09n.ap-southeast-1.rds.amazonaws.com",
+          "DB_USER": "admin",
+          "DB_PASSWORD": "<REDACTED>",
+          "DB_NAME": "usersdata"
+        },
+        "stage": "dev",
+        "versionFunctions": true
+      },
+      "package": {
+        "individually": true,
+        "include": [
+          "python/**",
+          "handler.py"
+        ],
+        "artifactsS3KeyDirname": "serverless/user-crud-api/dev/code-artifacts"
+      },
+      "functions": {
+        "createUser": {
+          "handler": "handler.create_user",
+          "events": [
+            {
+              "http": {
+                "path": "users",
+                "method": "post"
+              }
+            }
+          ],
+          "name": "user-crud-api-dev-createUser"
+        },
+        "getUser": {
+          "handler": "handler.get_user",
+          "events": [
+            {
+              "http": {
+                "path": "users/{email}",
+                "method": "get"
+              }
+            }
+          ],
+          "name": "user-crud-api-dev-getUser"
+        },
+        "updateUser": {
+          "handler": "handler.update_user",
+          "events": [
+            {
+              "http": {
+                "path": "users/{email}",
+                "method": "put"
+              }
+            }
+          ],
+          "name": "user-crud-api-dev-updateUser"
+        },
+        "deleteUser": {
+          "handler": "handler.delete_user",
+          "events": [
+            {
+              "http": {
+                "path": "users/{email}",
+                "method": "delete"
+              }
+            }
+          ],
+          "name": "user-crud-api-dev-deleteUser"
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.9",
+      "region": "ap-south-1",
+      "environment": {
+        "DB_HOST": "usercruddb.c5gewyk0c09n.ap-southeast-1.rds.amazonaws.com",
+        "DB_USER": "admin",
+        "DB_PASSWORD": "<REDACTED>",
+        "DB_NAME": "usersdata"
+      },
+      "stage": "dev",
+      "versionFunctions": true
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: user-crud-api\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: python3.9\r\n  region: ap-south-1\r\n  environment:\r\n    DB_HOST: \"usercruddb.c5gewyk0c09n.ap-southeast-1.rds.amazonaws.com\"        # e.g., user-crud-db.abcdefghijk.us-east-1.rds.amazonaws.com\r\n    DB_USER: \"admin\"\r\n    DB_PASSWORD: \"1558679100860943\"\r\n    DB_NAME: \"usersdata\"\r\npackage:\r\n  individually: true\r\n  include:\r\n    - python/**\r\n    - handler.py\r\n\r\n\r\nfunctions:\r\n  createUser:\r\n    handler: handler.create_user\r\n    events:\r\n      - http:\r\n          path: users\r\n          method: post\r\n\r\n  getUser:\r\n    handler: handler.get_user\r\n    events:\r\n      - http:\r\n          path: users/{email}\r\n          method: get\r\n\r\n  updateUser:\r\n    handler: handler.update_user\r\n    events:\r\n      - http:\r\n          path: users/{email}\r\n          method: put\r\n\r\n  deleteUser:\r\n    handler: handler.delete_user\r\n    events:\r\n      - http:\r\n          path: users/{email}\r\n          method: delete\r\n",
+    "command": [
+      "info"
+    ],
+    "options": {},
+    "orgId": "cf3d1aec-e6e1-496b-9909-426f4948b2af",
+    "orgName": "maddieni",
+    "userId": "4C7NRGJ5qTTBtQFPkr",
+    "userName": "maddieni",
+    "serviceProviderAwsAccountId": "766677785975",
+    "serviceProviderAwsCfStackName": "user-crud-api-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:ap-south-1:766677785975:stack/user-crud-api-dev/30dbe310-aa5e-11f0-8d1b-0692a0b02205",
+    "serviceProviderAwsCfStackCreated": "2025-10-16T07:03:17.852Z",
+    "serviceProviderAwsCfStackUpdated": "2025-10-16T12:30:12.800Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "DeleteUserLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-south-1:766677785975:function:user-crud-api-dev-deleteUser:3",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-user-crud-api-dev-DeleteUserLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "UpdateUserLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-south-1:766677785975:function:user-crud-api-dev-updateUser:3",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-user-crud-api-dev-UpdateUserLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "CreateUserLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-south-1:766677785975:function:user-crud-api-dev-createUser:3",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-user-crud-api-dev-CreateUserLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "GetUserLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-south-1:766677785975:function:user-crud-api-dev-getUser:3",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-user-crud-api-dev-GetUserLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "ServiceEndpoint",
+        "OutputValue": "https://wnp4sn4qgj.execute-api.ap-south-1.amazonaws.com/dev",
+        "Description": "URL of the service endpoint",
+        "ExportName": "sls-user-crud-api-dev-ServiceEndpoint"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-ap-south-1-621310b0-3dc9",
+        "ExportName": "sls-user-crud-api-dev-ServerlessDeploymentBucketName"
+      }
+    ]
+  }
+}

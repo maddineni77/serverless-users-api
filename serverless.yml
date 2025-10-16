@@ -1,0 +1,46 @@
+service: user-crud-api
+
+provider:
+  name: aws
+  runtime: python3.9
+  region: ap-south-1
+  environment:
+    DB_HOST: "usercruddb.c5gewyk0c09n.ap-southeast-1.rds.amazonaws.com"        
+    DB_USER: "admin"
+    DB_PASSWORD: "1558679100860943"
+    DB_NAME: "usersdata"
+package:
+  individually: true
+  include:
+    - python/**
+    - handler.py
+
+
+functions:
+  createUser:
+    handler: handler.create_user
+    events:
+      - http:
+          path: users
+          method: post
+
+  getUser:
+    handler: handler.get_user
+    events:
+      - http:
+          path: users/{email}
+          method: get
+
+  updateUser:
+    handler: handler.update_user
+    events:
+      - http:
+          path: users/{email}
+          method: put
+
+  deleteUser:
+    handler: handler.delete_user
+    events:
+      - http:
+          path: users/{email}
+          method: delete
